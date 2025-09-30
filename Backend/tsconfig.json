@@ -1,0 +1,41 @@
+{
+  "compilerOptions": {
+    // File Layout
+    "rootDir": "./src",        // Your TypeScript source files
+    "outDir": "./dist",        // Compiled JS files go here
+
+    // Environment Settings
+    "module": "nodenext",      // Node.js ES module support
+    "target": "esnext",        // Modern JS target
+    "lib": ["esnext"],         // Include ESNext library
+    "types": ["node"],         // Node.js type definitions
+
+    // Other Outputs
+    "sourceMap": true,         // Generate source maps for debugging
+    "declaration": true,       // Generate .d.ts files
+    "declarationMap": true,    // Map for .d.ts files
+
+    // Stricter Typechecking Options
+    "strict": true,             
+    "noUncheckedIndexedAccess": true,
+    "exactOptionalPropertyTypes": true,
+
+    // Style Options (optional, enable if you want stricter code style)
+    // "noImplicitReturns": true,
+    // "noImplicitOverride": true,
+    // "noUnusedLocals": true,
+    // "noUnusedParameters": true,
+    // "noFallthroughCasesInSwitch": true,
+    // "noPropertyAccessFromIndexSignature": true,
+
+    // Recommended Options
+    "jsx": "react-jsx",                     // For React projects
+    "verbatimModuleSyntax": true,
+    "isolatedModules": true,
+    "noUncheckedSideEffectImports": true,
+    "moduleDetection": "force",
+    "skipLibCheck": true
+  },
+  "include": ["src"],         // Compile all TS files in src
+  "exclude": ["node_modules"] // Ignore node_modules
+}

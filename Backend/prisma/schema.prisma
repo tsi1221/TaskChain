@@ -1,0 +1,74 @@
+// Prisma schema for Crowdsourced Task Platform
+// Learn more: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+//
+// MODELS
+//
+
+// A user who creates and posts tasks
+model User {
+  id      Int     @id @default(autoincrement())
+  address String  @unique            // Wallet address
+  tasks   Task[]                      // User can create many tasks
+}
+
+// A worker who completes tasks
+model Worker {
+  id             Int          @id @default(autoincrement())
+  address        String       @unique            // Wallet address
+  submissions    Submission[]                   // Worker’s submissions
+  pendingAmount  Int          @default(0)
+  lockedAmount   Int          @default(0)
+  balance        Balance?
+}
+
+// Worker’s balance/account info
+model Balance {
+  id        Int     @id @default(autoincrement())
+  amount    BigInt  @default(0)                  // Currency/large numbers
+  workerId  Int     @unique
+  worker    Worker  @relation(fields: [workerId], references: [id])
+}
+
+// A crowdsourced task (e.g., choose best thumbnail)
+model Task {
+  id          Int          @id @default(autoincrement())
+  title       String       @default("Select the most clickable thumbnail")
+  signature   String
+  amount      BigInt       @default(0)           // Task reward
+  userId      Int
+  user        User         @relation(fields: [userId], references: [id])
+  options     Option[]
+  submissions Submission[]
+}
+
+// A single option within a task (e.g., one thumbnail choice)
+model Option {
+  id          Int          @id @default(autoincrement())
+  imageUrl    String
+  optionIndex Int
+  taskId      Int
+  task        Task         @relation(fields: [taskId], references: [id])
+  submissions Submission[]
+}
+
+// A worker’s submission (vote/answer for a task option)
+model Submission {
+  id        Int    @id @default(autoincrement())
+  workerId  Int
+  worker    Worker @relation(fields: [workerId], references: [id])
+  optionId  Int
+  option    Option @relation(fields: [optionId], references: [id])
+  taskId    Int
+  task      Task   @relation(fields: [taskId], references: [id])
+}
